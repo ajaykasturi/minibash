@@ -353,8 +353,8 @@ int handle_killallmb_command(const char *cmd_line)
         // no longer need original write end after dup2
         close(pipe_file_descriptors[1]);
 
-        // child process runs pgrep to find all minibash process ids
-        execlp("pgrep", "pgrep", "-x", program_name, NULL);
+        // child process runs pgrep to find all minibash process ids under owner
+        execlp("pgrep", "pgrep", "-u", getenv("USER"), "-x", program_name, NULL);
 
         // if execlp fails
         perror("execlp");
